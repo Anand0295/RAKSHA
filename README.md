@@ -49,4 +49,4 @@ This dataset and application provide a complete Python and Jupyter conversion of
 
 ## Live App
 
-[https://anand0295-raksha-python-app-m3sdnv.streamlit.app/](https://anand0295-raksha-python-app-m3sdnv.streamlit.app/)
+[https://anand0295-raksha-app-q1tsol.streamlit.app/](https://anand0295-raksha-app-q1tsol.streamlit.app/)
