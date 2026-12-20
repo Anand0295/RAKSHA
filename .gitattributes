@@ -1,0 +1,4 @@
+*.csv linguist-vendored
+*.pkl linguist-vendored
+EDA.ipynb linguist-detectable=true
+*.py linguist-detectable=true
