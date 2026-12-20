@@ -164,7 +164,7 @@ ADVERSARY_PROFILES: list[dict[str, Any]] = [
 
 
 class EncryptionManager:
-    """AES-256-GCM encryption and SHA-256 hashing utility."""
+    """AES-256-GCM encryption, ephemeral key rotation, and SHA-256 hashing utility."""
 
     def __init__(self, passphrase: str = "RAKSHA_DEFENSE_KEY_2026_SECURE") -> None:
         salt = b"INDIAN_ARMY_MOD_SALT_V2"
@@ -176,6 +176,14 @@ class EncryptionManager:
         )
         self._key = kdf.derive(passphrase.encode("utf-8"))
         self._aes = AESGCM(self._key)
+        self.key_epoch = 1
+
+    def rotate_key(self) -> int:
+        """Rotate to a fresh 256-bit ephemeral AES-GCM session key."""
+        self._key = os.urandom(32)
+        self._aes = AESGCM(self._key)
+        self.key_epoch += 1
+        return self.key_epoch
 
     def encrypt(self, payload: Any) -> dict[str, str]:
         """Encrypt JSON-serializable payload with AES-256-GCM."""

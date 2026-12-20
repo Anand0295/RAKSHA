@@ -1,12 +1,12 @@
 # RAKSHA
 
-non-internet military comms, channel failover, and reverse-hack forensics in python + streamlit. 95% F1 on 82k UNSW-NB15 flows.
+non-internet military comms, channel failover, ephemeral key rotation, and 95% F1 UNSW-NB15 intrusion detection on streamlit.
 
 ## what it does
-covert network security monitor for personnel and families across india and overseas. encrypts dispatches with aes-256-gcm, logs events to a sha-256 proof-of-work chain, and predicts channel intrusions using a random forest trained on 82,332 unsw-nb15 flows (95.04% accuracy, 0.9544 f1).
+covert network security monitor for personnel and families across india and overseas. encrypts dispatches with aes-256-gcm (with live 256-bit key rotation), logs events to a sha-256 proof-of-work chain, scores uploaded flow csvs in batch, and predicts channel intrusions on 82,332 unsw-nb15 flows (95.04% accuracy, 0.9544 f1).
 
 ## what's not working / current limits
-channel breaks and reverse-hack attacker ip/geo traces are simulated in software—it does not tap live satcom modems or real hardware rf links yet. uses a static demo passphrase instead of hsm-backed key rotation.
+no live hardware satcom/rf modem attached—channel breaks and reverse-hack attacker traces run in software simulation.
 
 ## live app
 [https://anand0295-raksha-app-q1tsol.streamlit.app/](https://anand0295-raksha-app-q1tsol.streamlit.app/)

@@ -673,6 +673,29 @@ elif nav == "ML Intrusion Predictor":
             else:
                 st.success(f"Channel {active_ch['channel_id']} flow telemetry is nominal.")
 
+    with st.container(border=True):
+        st.subheader("Batch Network Flow CSV Telemetry Scanner")
+        up_csv = st.file_uploader("Upload UNSW-NB15 / Flow Telemetry CSV", type=["csv"])
+        if up_csv is not None:
+            batch_df = pd.read_csv(up_csv)
+            missing_cols = [c for c in model_bundle["features"] if c not in batch_df.columns]
+            if missing_cols:
+                st.error(f"Uploaded CSV is missing required columns: {missing_cols[:6]}")
+            else:
+                preds = model_bundle["model"].predict(batch_df[model_bundle["features"]])
+                batch_df["predicted_intrusion"] = preds
+                n_att = int(preds.sum())
+                st.metric("Flagged Intrusion Flows", f"{n_att} / {len(batch_df)}")
+                st.dataframe(batch_df[["proto", "service", "state", "rate", "sttl", "predicted_intrusion"]].head(50), use_container_width=True, hide_index=True)
+
+        if st.button("Rotate Ephemeral AES-256-GCM Session Key"):
+            epoch = st.session_state.enc_mgr.rotate_key()
+            st.session_state.blockchain.add_block({
+                "event": "KEY_ROTATION",
+                "summary": f"Rotated AES-256-GCM bearer key to Epoch #{epoch}",
+            })
+            st.success(f"Rotated to ephemeral 256-bit key (Epoch #{epoch}).")
+
 # ---------------------------------------------------------------------------
 # VIEW 4: SECURE LINKS, APPROVALS & BRIEFING ROOM
 # ---------------------------------------------------------------------------
